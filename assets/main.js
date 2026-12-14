@@ -41,6 +41,11 @@
     if (window.fbq) window.fbq("track", "Lead");
   }
 
+  var dl = form.querySelector("[data-download]");
+  if (dl) dl.addEventListener("click", function () {
+    if (window.gtag) window.gtag("event", "file_download", { file_name: "naruchnik-za-kruizite.pdf" });
+  });
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var email = form.email.value.trim();
