@@ -190,3 +190,18 @@ blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 4px solid var
   .sticky-cta { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; transition: transform .3s, opacity .3s; }
   .sticky-cta.hide { transform: translateY(120%); opacity: 0; pointer-events: none; }
 }
+
+/* Наръчник: корица и примерни страници */
+.guide__sub { font-size: 1.08rem; color: var(--muted); margin-top: -4px; }
+.book { position: relative; display: flex; align-items: flex-end; gap: 0; margin: 28px 0 30px; padding-right: 12px; }
+.book__cover { position: relative; z-index: 2; flex: 0 0 46%; margin: 0; border-radius: 4px 10px 10px 4px; overflow: hidden; box-shadow: -6px 0 0 -2px rgba(0,0,0,.18) inset, 0 26px 50px -18px rgba(12,59,82,.55); transform: rotate(-2.5deg); }
+.book__cover img { display: block; width: 100%; height: auto; }
+.book__pages { flex: 1; display: flex; margin-left: -6%; }
+.book__pages picture { flex: 1; margin-left: -22%; }
+.book__pages picture:first-child { margin-left: 0; }
+.book__pages img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 14px 30px -16px rgba(12,59,82,.45); }
+.book__pages picture:nth-child(1) img { transform: rotate(2deg) translateY(-4px); }
+.book__pages picture:nth-child(2) img { transform: rotate(5deg) translateY(4px); }
+.book__pages picture:nth-child(3) img { transform: rotate(8deg) translateY(12px); }
+.checks strong { color: var(--deep); }
+@media (max-width: 560px) { .book__cover { flex-basis: 58%; } }
