@@ -9,9 +9,9 @@
  * Атрибути в Brevo (Contacts > Settings > Contact attributes):
  *   EMAIL     - вграден
  *   FIRSTNAME - вграден (Име)
- *   TELEFON   - създай като Text (Телефон, напр. +359888123456)
- *   GRAD      - създай като Text (Град)
- * TELEFON и GRAD трябва да са добавени и като полета в самата Brevo форма,
+ *   PHONE   - създай като Text (Телефон, напр. +359888123456)
+ *   CITY      - създай като Text (Град)
+ * PHONE и CITY трябва да са добавени и като полета в самата Brevo форма,
  * иначе Brevo ги игнорира. Списъкът, в който влизат контактите, се избира
  * в настройките на формата в Brevo.
  *
@@ -23,7 +23,7 @@ window.FUNNEL_CONFIG = {
   // Имена на атрибутите в Brevo
   FIELD_EMAIL: "EMAIL",
   FIELD_NAME: "FIRSTNAME",
-  FIELD_PHONE: "TELEFON",
-  FIELD_CITY: "GRAD",
+  FIELD_PHONE: "PHONE",
+  FIELD_CITY: "CITY",
   SIGNUP_URL: "https://vania963.incruises.com/signup"
 };
