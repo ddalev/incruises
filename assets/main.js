@@ -89,7 +89,6 @@
     data.append(cfg.FIELD_NAME, name);
     data.append(cfg.FIELD_PHONE, phone);
     data.append(cfg.FIELD_CITY, city);
-    data.append("OPT_IN", "1");
     data.append("email_address_check", "");
     data.append("locale", "bg");
 
