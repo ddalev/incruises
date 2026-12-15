@@ -46,29 +46,49 @@
     if (window.gtag) window.gtag("event", "file_download", { file_name: "naruchnik-za-kruizite.pdf" });
   });
 
+  // Телефон в международен формат: 0888 123 456 -> +359888123456
+  function normalizePhone(v) {
+    var p = String(v || "").replace(/[^\d+]/g, "");
+    if (p.indexOf("00") === 0) p = "+" + p.slice(2);
+    else if (p.charAt(0) === "0") p = "+359" + p.slice(1);
+    else if (p && p.charAt(0) !== "+") p = "+" + p;
+    return p;
+  }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    var name = form.firstName.value.trim();
     var email = form.email.value.trim();
-    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    var city = form.city.value.trim();
+    var phone = normalizePhone(form.phone.value);
+    var checks = [
+      ["firstName", name.length >= 2],
+      ["phone", /^\+\d{8,15}$/.test(phone)],
+      ["city", city.length >= 2],
+      ["email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      form[c[0]].closest(".field").classList.toggle("invalid", !c[1]);
+      if (!c[1] && !firstBad) firstBad = form[c[0]];
+    });
     var okConsent = form.consent.checked;
-
-    form.email.closest(".field").classList.toggle("invalid", !okEmail);
     form.querySelector('.err[data-for="consent"]').classList.toggle("show", !okConsent);
-    if (!okEmail) { form.email.focus(); return; }
+    if (firstBad) { firstBad.focus(); return; }
     if (!okConsent) { form.consent.focus(); return; }
     if (form.website.value) { showDone(); return; } // бот
 
     if (!cfg.BREVO_FORM_ACTION) {
-      console.info("[funnel] Демо режим: BREVO_FORM_ACTION не е зададен, данните не са изпратени.");
+      console.info("[funnel] Демо режим: BREVO_FORM_ACTION не е зададен, данните не са изпратени.", { name: name, phone: phone, city: city, email: email });
       showDone();
       return;
     }
 
     var data = new FormData();
     data.append(cfg.FIELD_EMAIL, email);
-    if (form.firstName.value.trim()) data.append(cfg.FIELD_NAME, form.firstName.value.trim());
-    var phone = form.phone.value.replace(/[^\d+]/g, "");
-    if (phone) data.append(cfg.FIELD_PHONE, phone);
+    data.append(cfg.FIELD_NAME, name);
+    data.append(cfg.FIELD_PHONE, phone);
+    data.append(cfg.FIELD_CITY, city);
     data.append("OPT_IN", "1");
     data.append("email_address_check", "");
     data.append("locale", "bg");
