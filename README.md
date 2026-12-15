@@ -18,9 +18,9 @@
 
 ## Свързване с Brevo
 
-1. В Brevo: **Contacts → Settings → Contact attributes** създай два атрибута тип **Text**: `PHONE` и `CITY`. (`EMAIL` и `FIRSTNAME` са вградени.)
+1. В Brevo: **Contacts → Settings → Contact attributes** създай два атрибута тип **Text**: `PHONE` и `CITY`. (`EMAIL` и `LASTNAME` са вградени.)
 2. **Contacts → Lists**: създай списък, напр. „Фуния – Наръчник“.
-3. **Contacts → Forms → Create a subscription form**: добави полетата Име (`FIRSTNAME`), Телефон (`PHONE`), Град (`CITY`), Имейл; избери списъка от т.2; включи double opt-in.
+3. **Contacts → Forms → Create a subscription form**: добави полетата Име (`LASTNAME`), Телефон (`PHONE`), Град (`CITY`), Имейл; избери списъка от т.2; включи double opt-in.
 4. **Share → HTML code**, копирай URL-а от `action="..."` на формата.
 5. Постави го в `assets/config.js` → `BREVO_FORM_ACTION`.
 

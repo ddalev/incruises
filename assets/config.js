@@ -8,7 +8,7 @@
  *
  * Атрибути в Brevo (Contacts > Settings > Contact attributes):
  *   EMAIL     - вграден
- *   FIRSTNAME - вграден (Име)
+ *   LASTNAME  - вграден (Име; така е в Brevo формата)
  *   PHONE   - създай като Text (Телефон, напр. +359888123456)
  *   CITY      - създай като Text (Град)
  * PHONE и CITY трябва да са добавени и като полета в самата Brevo форма,
@@ -22,7 +22,7 @@ window.FUNNEL_CONFIG = {
   BREVO_FORM_ACTION: "",
   // Имена на атрибутите в Brevo
   FIELD_EMAIL: "EMAIL",
-  FIELD_NAME: "FIRSTNAME",
+  FIELD_NAME: "LASTNAME",
   FIELD_PHONE: "PHONE",
   FIELD_CITY: "CITY",
   SIGNUP_URL: "https://vania963.incruises.com/signup"
