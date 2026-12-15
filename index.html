@@ -210,17 +210,24 @@
         <form class="form" id="lead-form" novalidate>
           <div class="form__body">
             <label class="field">
-              <span>Име</span>
-              <input type="text" name="firstName" autocomplete="given-name" placeholder="Как да те наричам?">
+              <span>Име <b aria-hidden="true">*</b></span>
+              <input type="text" name="firstName" autocomplete="given-name" required placeholder="Как да те наричам?">
+              <small class="err" data-for="firstName">Моля, въведи името си.</small>
+            </label>
+            <label class="field">
+              <span>Телефон <b aria-hidden="true">*</b></span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+359 88 123 4567">
+              <small class="err" data-for="phone">Моля, въведи валиден телефон.</small>
+            </label>
+            <label class="field">
+              <span>Град <b aria-hidden="true">*</b></span>
+              <input type="text" name="city" autocomplete="address-level2" required placeholder="Например София">
+              <small class="err" data-for="city">Моля, въведи града си.</small>
             </label>
             <label class="field">
               <span>Имейл <b aria-hidden="true">*</b></span>
               <input type="email" name="email" autocomplete="email" required placeholder="ime@primer.bg">
               <small class="err" data-for="email">Моля, въведи валиден имейл.</small>
-            </label>
-            <label class="field">
-              <span>Телефон за Viber <i>(по желание)</i></span>
-              <input type="tel" name="phone" autocomplete="tel" placeholder="+359 88 123 4567">
             </label>
             <label class="consent">
               <input type="checkbox" name="consent" required>
